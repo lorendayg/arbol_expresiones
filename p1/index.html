@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link href="./css/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <script src="./js/bootstrap.bundle.min.js"></script>
+  </head>
+  <body>
+    <div class="container mt-4">
+      <div class="row">
+        <div class="col-md-6 text-center">
+          <h1 class="mt-5 text-primary">Árbol de Expresiones</h1>
+        </div>
+
+        <div class="col-md-6">
+          <label for="expressionInput" class="fs-4"
+            >Ingrese una expresión matemática simple.</label
+          >
+          <input
+            type="text"
+            class="form-control fs-5"
+            id="expressionInput"
+            placeholder=""
+          />
+          <button id="generateTreeBtn" class="btn btn-primary mt-2 w-100 fs-5">
+            Generar Árbol
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <div id="expressionTree" style="text-align:center;"></div>
+      </div>
+    </div>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>
