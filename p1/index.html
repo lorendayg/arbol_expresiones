@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Árbol de Expresiones</title>
     <link href="./css/bootstrap/bootstrap.min.css" rel="stylesheet" />
     <script src="./js/bootstrap.bundle.min.js"></script>
   </head>
@@ -15,14 +15,14 @@
         </div>
 
         <div class="col-md-6">
-          <label for="expressionInput" class="fs-4"
-            >Ingrese una expresión matemática simple.</label
-          >
+          <label for="expressionInput" class="fs-4">
+            Ingrese una expresión matemática simple.
+          </label>
           <input
             type="text"
             class="form-control fs-5"
             id="expressionInput"
-            placeholder=""
+            placeholder="Ejemplo: (3+5)*2"
           />
           <button id="generateTreeBtn" class="btn btn-primary mt-2 w-100 fs-5">
             Generar Árbol
@@ -30,8 +30,17 @@
         </div>
       </div>
 
+      <!-- Aquí se dibuja el árbol -->
+      <div class="mt-5 text-center">
+        <div id="expressionTree"></div>
+      </div>
+
+      <!-- Recorridos -->
       <div class="mt-5">
-        <div id="expressionTree" style="text-align:center;"></div>
+        <h3 class="text-secondary">Recorridos del Árbol</h3>
+        <p id="preorden" class="fs-5 text-dark"></p>
+        <p id="inorden" class="fs-5 text-dark"></p>
+        <p id="postorden" class="fs-5 text-dark"></p>
       </div>
     </div>
 

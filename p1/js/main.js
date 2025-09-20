@@ -16,14 +16,13 @@ function construirArbol(tokens) {
   function parseExpr(tokens, minPrec = 0) {
     let node;
     if (tokens[0] === "(") {
-      // Quitar '('
       tokens.shift();
       node = parseExpr(tokens);
       if (tokens[0] !== ")") {
         alert("Paréntesis no balanceados");
         throw new Error("Paréntesis no balanceados");
       }
-      tokens.shift(); // Quitar ')'
+      tokens.shift();
     } else {
       node = { tipo: "hoja", valor: tokens.shift() };
     }
@@ -50,10 +49,9 @@ function construirArbol(tokens) {
     return -1;
   }
   function isLeftAssoc(op) {
-    return true; // Todos los operadores aquí son asociativos a la izquierda
+    return true;
   }
 
-  // Copia de tokens para no modificar el original
   let tokensCopy = tokens.slice();
   let arbol = parseExpr(tokensCopy);
   if (tokensCopy.length) {
@@ -65,14 +63,6 @@ function construirArbol(tokens) {
 
 // --- 3. Calcular posiciones de nodos ---
 function calcularPosiciones(node, x, y, posiciones, sepX = 60, sepY = 70) {
-  // Calcula el ancho de cada subárbol
-  function calcularAncho(n) {
-    if (!n) return 0;
-    if (!n.izquierda && !n.derecha) return 1;
-    return calcularAncho(n.izquierda) + calcularAncho(n.derecha);
-  }
-
-  // Asigna posiciones centrando cada nodo respecto a su subárbol
   function asignarPosiciones(n, x, y, posiciones, minX) {
     if (!n) return { nextX: minX, center: minX };
 
@@ -88,7 +78,6 @@ function calcularPosiciones(node, x, y, posiciones, sepX = 60, sepY = 70) {
       ? asignarPosiciones(n.derecha, x, y + sepY, posiciones, left.nextX)
       : { nextX: left.nextX, center: left.nextX };
 
-    // El centro del nodo es el punto medio entre los centros de sus hijos
     let center;
     if (n.izquierda && n.derecha) {
       center = (left.center + right.center) / 2;
@@ -102,7 +91,7 @@ function calcularPosiciones(node, x, y, posiciones, sepX = 60, sepY = 70) {
     return { nextX: right.nextX, center };
   }
 
-  posiciones.length = 0; // Limpiar posiciones previas
+  posiciones.length = 0;
   asignarPosiciones(node, x, y, posiciones, 0);
   return posiciones.length;
 }
@@ -121,17 +110,13 @@ function renderArbolSVG(root) {
       if (p.node.izquierda) {
         let child = posiciones.find((h) => h.node === p.node.izquierda);
         arr.push(
-          `<line x1="${p.x + 30}" y1="${p.y}" x2="${child.x + 30}" y2="${
-            child.y
-          }" stroke="#bbb" stroke-width="2"/>`
+          `<line x1="${p.x + 30}" y1="${p.y}" x2="${child.x + 30}" y2="${child.y}" stroke="#bbb" stroke-width="2"/>`
         );
       }
       if (p.node.derecha) {
         let child = posiciones.find((h) => h.node === p.node.derecha);
         arr.push(
-          `<line x1="${p.x + 30}" y1="${p.y}" x2="${child.x + 30}" y2="${
-            child.y
-          }" stroke="#bbb" stroke-width="2"/>`
+          `<line x1="${p.x + 30}" y1="${p.y}" x2="${child.x + 30}" y2="${child.y}" stroke="#bbb" stroke-width="2"/>`
         );
       }
       return arr;
@@ -155,11 +140,26 @@ function renderArbolSVG(root) {
     )
     .join("");
 
-  return `<svg width="600" height="${svgHeight}" ">${lines}${nodes}</svg>`;
-  // cambiar width a un valor mayor si no cabe el arbol
+  return `<svg width="600" height="${svgHeight}">${lines}${nodes}</svg>`;
 }
 
-// --- 5. Evento principal ---
+// --- 5. Recorridos ---
+function preorden(node) {
+  if (!node) return [];
+  return [node.valor].concat(preorden(node.izquierda), preorden(node.derecha));
+}
+
+function inorden(node) {
+  if (!node) return [];
+  return [].concat(inorden(node.izquierda), [node.valor], inorden(node.derecha));
+}
+
+function postorden(node) {
+  if (!node) return [];
+  return [].concat(postorden(node.izquierda), postorden(node.derecha), [node.valor]);
+}
+
+// --- 6. Evento principal ---
 btn.addEventListener("click", () => {
   let expression = document.getElementById("expressionInput").value;
   if (!validate.test(expression)) {
@@ -170,4 +170,12 @@ btn.addEventListener("click", () => {
   let tokens = tokenizar(expression);
   let arbol = construirArbol(tokens);
   tree.innerHTML = renderArbolSVG(arbol);
+
+  // Mostrar recorridos
+  document.getElementById("preorden").textContent =
+    "Preorden: " + preorden(arbol).join(" ");
+  document.getElementById("inorden").textContent =
+    "Inorden: " + inorden(arbol).join(" ");
+  document.getElementById("postorden").textContent =
+    "Postorden: " + postorden(arbol).join(" ");
 });
